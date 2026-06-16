@@ -1,0 +1,74 @@
+# Class-harmonization protocol (Section 4.2.2 of the elaborate).
+#
+# Each per-dataset class label is mapped to a coarser shared label at the
+# (crop, disease-category) level. Classes that cannot be unambiguously
+# mapped are listed under `drop_for_crossdataset` — they are KEPT for the
+# in-distribution evaluation but DROPPED for cross-dataset evaluation.
+#
+# The shared label space is defined by `shared_classes` (the order here
+# determines the class index in the harmonized YOLO labels).
+#
+# This file is a SCAFFOLD. The actual mapping must be filled in once the
+# exact per-dataset label vocabularies are confirmed from the downloads.
+# src/data/harmonize.py reads this file and prints a diff of unmapped
+# labels to make filling it in easier.
+
+shared_classes:
+  - apple___scab
+  - apple___rust
+  - cherry___leaf_spot
+  - corn___gray_leaf_spot
+  - corn___common_rust
+  - corn___leaf_blight
+  - grape___black_rot
+  - grape___leaf_blight
+  - peach___bacterial_spot
+  - pepper___bacterial_spot
+  - potato___early_blight
+  - potato___late_blight
+  - strawberry___leaf_scorch
+  - tomato___early_blight
+  - tomato___late_blight
+  - tomato___leaf_mold
+  - tomato___bacterial_spot
+  - tomato___septoria_leaf_spot
+  - tomato___mosaic_virus
+  - tomato___yellow_curl_virus
+  - pear___leaf_spot
+  - pear___slug
+  - pear___curl
+  - banana___sigatoka
+  - banana___cordana
+  - cassava___mosaic
+  - cassava___brown_streak
+  - cassava___bacterial_blight
+
+# Per-source-dataset mappings: source_label -> shared_label
+mappings:
+  plantdoc:
+    # filled in by hand after inspecting the PlantDoc label set
+    # example shape:
+    # "Apple Scab Leaf": apple___scab
+    # "Tomato early blight leaf": tomato___early_blight
+    {}
+  diamos:
+    # DiaMOS has 4 leaf-disease classes on pear
+    # "spot": pear___leaf_spot
+    # "slug": pear___slug
+    # "curl": pear___curl
+    {}
+  fieldplant:
+    # 27 classes across banana / cassava / maize
+    {}
+  plantseg:
+    # 115 disease types — many will collapse to shared classes;
+    # the rest go in drop_for_crossdataset
+    {}
+
+# Source-dataset labels that have no shared-class equivalent.
+# Listed here so harmonize.py can drop them cleanly during cross-dataset eval.
+drop_for_crossdataset:
+  plantdoc: []
+  diamos: []
+  fieldplant: []
+  plantseg: []

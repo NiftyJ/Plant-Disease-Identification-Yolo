@@ -1,0 +1,49 @@
+# YOLOv8s + Efficient Channel Attention.
+#
+# Insertion point: after final C2f (index 8), before SPPF. ECA has no
+# tunable hyper-parameters worth exposing — kernel size is derived from
+# the channel count inside the module.
+#
+# NOTE: hardcoded c1=512 reflects scale 's' (nominal 1024 * width 0.50).
+# Different scales need a recomputed c1 — see yolov8s_baseline.yaml.
+
+nc: 80
+
+scales:
+  n: [0.33, 0.25, 1024]
+  s: [0.33, 0.50, 1024]
+  m: [0.67, 0.75, 768]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.25, 512]
+
+backbone:
+  - [-1, 1, Conv,          [64, 3, 2]]    # 0
+  - [-1, 1, Conv,          [128, 3, 2]]   # 1
+  - [-1, 3, C2f,           [128, True]]   # 2
+  - [-1, 1, Conv,          [256, 3, 2]]   # 3
+  - [-1, 6, C2f,           [256, True]]   # 4
+  - [-1, 1, Conv,          [512, 3, 2]]   # 5
+  - [-1, 6, C2f,           [512, True]]   # 6
+  - [-1, 1, Conv,          [1024, 3, 2]]  # 7
+  - [-1, 3, C2f,           [1024, True]]  # 8
+  - [-1, 1, ECAAttention,  [512]]         # 9  <-- INSERTED (c1=512)
+  - [-1, 1, SPPF,          [1024, 5]]     # 10
+
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 6], 1, Concat, [1]]
+  - [-1, 3, C2f, [512]]                   # 13
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 3, C2f, [256]]                   # 16
+
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [[-1, 13], 1, Concat, [1]]
+  - [-1, 3, C2f, [512]]                   # 19
+
+  - [-1, 1, Conv, [512, 3, 2]]
+  - [[-1, 10], 1, Concat, [1]]
+  - [-1, 3, C2f, [1024]]                  # 22
+
+  - [[16, 19, 22], 1, Detect, [nc]]

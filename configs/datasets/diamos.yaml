@@ -1,0 +1,17 @@
+# DiaMOS Plant (Fenu & Malloci 2021) — CC-BY-4.0
+# Source: https://zenodo.org/record/5557313
+#
+# We use the LEAF subset only (4 disease classes). Fruit-stage labels are
+# ignored. ~3,505 images, ~3,753 bboxes target.
+
+name: diamos
+path: data/diamos
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 0
+names: []
+
+# DiaMOS-specific options consumed by src/data/prepare.py
+ignore_fruit_stage_labels: true

@@ -1,0 +1,21 @@
+# PlantSeg (Wei et al. 2024) — segmentation dataset
+# Source: https://github.com/tqwei05/PlantSeg (arXiv:2409.04038)
+#
+# ~11,400 diseased + ~8,000 healthy images, 115 disease types.
+# Segmentation masks are converted to axis-aligned bounding boxes via
+# connected-component analysis with a minimum-area threshold.
+
+name: plantseg
+path: data/plantseg
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 0
+names: []
+
+# PlantSeg-specific bbox derivation options consumed by
+# src/data/plantseg_to_bbox.py
+mask_root: data/plantseg/masks
+min_component_area_px: 64       # drop tiny mask fragments
+drop_healthy_images: true       # healthy images have no boxes — exclude

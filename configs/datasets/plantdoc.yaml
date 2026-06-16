@@ -1,0 +1,21 @@
+# PlantDoc (Singh et al. 2020) — CC-BY-4.0
+# Source: https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset
+#
+# After downloading, point `root` at the directory containing TRAIN/ and TEST/
+# Image counts target: ~2,598 images, 8,851 bboxes, up to 17 disease classes.
+#
+# This YAML is the Ultralytics-format dataset config. It is regenerated per-run
+# by src/data/prepare.py so the path and class list reflect the harmonization
+# mode (in-distribution = full vocabulary; cross-dataset = harmonized space).
+
+name: plantdoc
+# `path` is rewritten to an absolute path by src/data/prepare.py.
+path: data/plantdoc
+train: images/train
+val:   images/val
+test:  images/test
+
+# Full per-dataset vocabulary (filled in by prepare.py from the source labels).
+# Used for in-distribution training.
+nc: 0
+names: []

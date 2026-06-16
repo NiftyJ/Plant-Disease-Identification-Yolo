@@ -1,0 +1,14 @@
+# FieldPlant (Moupojou et al. 2023) — CC-BY-4.0
+# Source: IEEE Access supplementary material
+#
+# ~5,170 plantation images, ~8,629 leaf-level bboxes, 27 disease classes
+# (banana, cassava, maize).
+
+name: fieldplant
+path: data/fieldplant
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 0
+names: []
